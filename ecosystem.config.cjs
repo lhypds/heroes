@@ -22,7 +22,9 @@ module.exports = {
       script: "pnpm",
       // The port is vite.config.js's to read off PORT in .env, the same one
       // `pnpm run dev` listens on; only the binding is said here.
-      args: "run preview -- --host",
+      // No `--` before the flag: pnpm hands it to vite as written, and vite
+      // drops everything after one, leaving it on localhost alone.
+      args: "run preview --host",
       cwd: __dirname,
       instances: 1,
       autorestart: true,
