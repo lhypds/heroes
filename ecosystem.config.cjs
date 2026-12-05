@@ -19,12 +19,13 @@ module.exports = {
   apps: [
     {
       name: PM2_NAME,
-      script: "pnpm",
+      // Vite itself, not `pnpm run preview`: going through pnpm leaves a pnpm
+      // process sitting above vite for the life of the server, about 100 MB
+      // on a machine that has little to spare.
+      script: "node_modules/vite/bin/vite.js",
       // The port is vite.config.js's to read off PORT in .env, the same one
       // `pnpm run dev` listens on; only the binding is said here.
-      // No `--` before the flag: pnpm hands it to vite as written, and vite
-      // drops everything after one, leaving it on localhost alone.
-      args: "run preview --host",
+      args: "preview --host",
       cwd: __dirname,
       instances: 1,
       autorestart: true,
