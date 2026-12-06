@@ -9,6 +9,7 @@ import {
   rememberTheme,
 } from "../../theme.js";
 import Switcher from "../Switcher";
+import { track } from "../../track";
 
 // Light, dark, or black and white. The word shown as chosen is always the
 // one the page is drawn in: the reader's choice, or, before there is one,
@@ -33,6 +34,7 @@ export default function ThemeSwitcher() {
   function switchTheme(code) {
     setTheme(code);
     rememberTheme(code);
+    track("switch_theme", { theme: code });
   }
 
   return (

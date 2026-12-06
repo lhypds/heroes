@@ -4,6 +4,7 @@ import { LanguageSwitcher, ThemeSwitcher, Wall, Json, Check, Boundary } from "@c
 import { LEADS } from "@utils/heroes";
 import { REPO, GUIDE, HOME } from "../../constants";
 import { EXAMPLE, PROMPT } from "../../prompt";
+import { track } from "../../track";
 import buttons from "../../button.module.css";
 import styles from "./home.module.css";
 
@@ -34,6 +35,7 @@ export default function Home() {
     try {
       await navigator.clipboard.writeText(PROMPT);
       setCopied(true);
+      track("copy_prompt");
     } catch {
       // no clipboard here; the button stays as it was
     }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Hundred from "../Hundred";
 import { HUNDRED } from "../../constants";
+import { track } from "../../track";
 import buttons from "../../button.module.css";
 import styles from "./check.module.css";
 
@@ -154,6 +155,7 @@ export default function Check() {
         if (answer.ok && body?.status === "done") {
           if (usable(body)) {
             setReport(body);
+            track("check_account", { accounts: logins.length });
             return;
           }
           // Almost always an answer the browser kept from before a deployment.

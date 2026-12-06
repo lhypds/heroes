@@ -1,6 +1,7 @@
 import { Fragment, useLayoutEffect, useRef, useState, memo } from "react";
 import { useTranslation } from "react-i18next";
 import Hero from "../Hero";
+import { track } from "../../track";
 import styles from "./wall.module.css";
 
 // Everyone at once, as a wall of faces: one photograph each, side by side, as
@@ -89,7 +90,9 @@ function Wall({ people }) {
   // folds it away.
   const press = (event) => {
     const i = indexOf(event);
-    if (i !== -1) setOpen((was) => (was === i ? null : i));
+    if (i === -1) return;
+    if (open !== i) track("open_hero");
+    setOpen((was) => (was === i ? null : i));
   };
 
   // Arrived at, by the tab key or by the arrows: the tab key comes back here.
